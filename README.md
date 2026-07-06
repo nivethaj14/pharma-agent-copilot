@@ -1,6 +1,6 @@
 # PharmaAgent — Agentic Clinical Trial Operations Copilot
 
-🔗 **Live Demo**: coming soon
+🔗 **Live Demo**: https://pharma-agent-copilot.streamlit.app
 
 A multi-agent AI system built on LangGraph and Snowflake Cortex for 
 clinical trial intelligence and pharmacovigilance signal detection.
