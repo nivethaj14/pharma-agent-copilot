@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: trial_analytics
+    description: "Final trial analytics table ready for agent queries"
+    columns:
+      - name: nct_id
+        description: "Unique trial identifier"
+        tests:
+          - unique
+          - not_null
+
+      - name: brief_title
+        description: "Short trial title"
+        tests:
+          - not_null
+
+      - name: trial_status
+        description: "Cleaned trial status"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                'Recruiting',
+                'Completed',
+                'Terminated',
+                'Not Yet Recruiting',
+                'Active Not Recruiting',
+                'Withdrawn',
+                'Suspended',
+                'Unknown',
+                'Approved for Marketing',
+                'Enrolling by Invitation',
+                'No Longer Available'
+              ]
+
+      - name: trial_phase
+        description: "Cleaned trial phase"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                'Phase 1',
+                'Phase 2',
+                'Phase 3',
+                'Phase 4',
+                'Phase 1/2',
+                'Phase 2/3',
+                'Phase 3/4',
+                'Not Applicable',
+                'Unknown'
+              ]
+
+      - name: sponsor_type
+        description: "Classified sponsor type"
+        tests:
+          - accepted_values:
+              values: ['Academic', 'Industry', 'Government', 'Other']
+
+  - name: safety_signals
+    description: "Pre-computed pharmacovigilance safety signals"
+    columns:
+      - name: drug_name
+        description: "Drug name"
+        tests:
+          - not_null
+
+      - name: reaction
+        description: "Adverse reaction"
+        tests:
+          - not_null
+
+      - name: signal_strength
+        description: "Signal classification"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Strong Signal', 'Moderate Signal', 'Weak Signal']
+
+      - name: reporting_odds_ratio
+        description: "Reporting odds ratio for signal detection"
+        tests:
+          - not_null

@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: raw
+    database: pharma_agent_db
+    schema: raw
+    tables:
+      - name: clinical_trials
+        description: "Raw clinical trial data from ClinicalTrials.gov API"
+        columns:
+          - name: nct_id
+            description: "Unique trial identifier"
+          - name: brief_title
+            description: "Short trial title"
+          - name: overall_status
+            description: "Current trial status"
+          - name: phase
+            description: "Trial phase"
+          - name: lead_sponsor
+            description: "Lead sponsoring organization"
+          - name: loaded_at
+            description: "When record was loaded"
+      - name: faers_reports
+        description: "FDA Adverse Event Reporting System data"
+        columns:
+          - name: primary_id
+            description: "Unique identifier per drug-reaction pair"
+          - name: drug_name
+            description: "Drug name in uppercase"
+          - name: reaction
+            description: "Adverse reaction in uppercase"
