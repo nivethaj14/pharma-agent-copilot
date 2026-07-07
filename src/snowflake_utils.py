@@ -5,6 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
+
 def get_snowflake_connection(schema="marts"):
     from cryptography.hazmat.primitives import serialization
     import os
@@ -47,7 +48,6 @@ def get_snowflake_connection(schema="marts"):
         database=database,
         schema=schema
     )
-
 
 def run_query(sql: str, schema: str = "marts") -> list:
     """Run a SQL query and return results as list of dicts."""
