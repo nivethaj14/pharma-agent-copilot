@@ -94,6 +94,7 @@ Sample questions tested across all agent types:
 ---
 
 ## Project Structure
+```
 pharma-agent-copilot/
 ├── app.py                          # Streamlit multi-agent UI
 ├── src/
@@ -111,6 +112,7 @@ pharma-agent-copilot/
 │       └── marts/                  # trial_analytics, safety_signals
 ├── requirements.txt
 └── README.md
+```
 ---
 
 ## Local Setup
